@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Court 1 — static baseline</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <style>
+    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#0c1326; font-family: Arial, Helvetica, sans-serif; }
+    .bar {
+      position:absolute; left:0; right:0; bottom:0; height:96px;
+      background: #1b2a4a;
+      padding:6px 8px;
+      box-sizing:border-box;
+    }
+    .row { display:flex; height:100%; }
+    .col { flex:1; margin:0 4px; border-radius:6px; padding:4px;
+           background: rgba(0,0,0,0.35); box-shadow: inset 0 0 12px rgba(0,0,0,0.35);
+           display:flex; align-items:center; justify-content:center; flex-direction:column; }
+    .col.first { background:none; box-shadow:none; }
+    .label { font-weight:700; text-transform:uppercase; font-size:10px; letter-spacing:0.08em; margin-bottom:2px; }
+    .label.green { color:#6cff6c; } .label.yellow{color:#ffe56b;} .label.blue{color:#d4e5fd;}
+    .value { font-size:16px; font-weight:800; color:#fff; line-height:1.15; text-align:center; }
+    .value.small { font-size:13px; font-weight:700; }
+    .value.big { font-size:22px; }
+    .court { display:flex; align-items:center; justify-content:center; }
+    .court .label { font-size:22px; color:#fff; margin-right:12px; }
+    .court .tag { font-size:36px; color:#fff; font-weight:900; border:3px solid #fff; padding:4px 10px; border-radius:8px; }
+    .meta { font-size:11px; color:#d8d8d8; opacity:0.9; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="row">
+      <div class="col first">
+        <div class="court">
+          <div class="label">Court</div>
+          <div class="tag">1</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="label green">In Progress</div>
+        <div class="value small">No current event</div>
+      </div>
+      <div class="col">
+        <div class="label blue">Time Until</div>
+        <div class="value big">236m</div>
+      </div>
+      <div class="col">
+        <div class="label yellow">Upcoming</div>
+        <div class="value small">Junior Clinics<div class="meta">5:00 PM – 6:30 PM</div></div>
+      </div>
+      <div class="col">
+        <div class="label blue">Current Time</div>
+        <div class="value" id="clock">--:--</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function clock(){
+      try{
+        var now=new Date();
+        var h=now.getHours()%12; if(h===0) h=12;
+        var m=now.getMinutes(); if(m<10)m='0'+m;
+        var ampm=now.getHours()<12?'AM':'PM';
+        var el=document.getElementById('clock');
+        if(el) el.textContent = h+':'+m+' '+ampm;
+      }catch(e){}
+      setTimeout(clock, 30000);
+    })();
+  </script>
+</body>
+</html>
